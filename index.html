@@ -100,7 +100,7 @@
         <!-- 상단 컴팩트 진행률 배지 -->
         <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#E8EFE8] border border-[#CEDBCE] text-xs font-semibold text-[#3F5740]">
           <span>🪷</span>
-          <span id="topCompactProgress">0 / 42독</span>
+          <span id="topCompactProgress">0 / 21독</span>
         </div>
 
         <!-- 수행 달력·기록 버튼 -->
@@ -291,10 +291,10 @@
       <div class="w-full flex items-end justify-between mb-2.5">
         <div>
           <p id="goalSubtitleText" class="text-xs font-medium text-[#767B76]">
-            42독 수행 체크리스트
+            21독 수행 체크리스트
           </p>
           <p id="progressSummaryText" class="text-xs text-[#5E635E] mt-0.5 font-medium">
-            진행률 0% · 남은 수행 42독
+            진행률 0% · 남은 수행 21독
           </p>
         </div>
 
@@ -303,7 +303,7 @@
             0
           </span>
           <span id="targetCountDisplay" class="text-sm sm:text-base font-medium text-[#959A95]">
-            / 42독
+            / 21독
           </span>
         </div>
       </div>
@@ -381,7 +381,7 @@
             <span class="w-2.5 h-2.5 rounded-sm bg-[#DCE5DC] border border-[#B5C6B6]"></span> 진행중
           </span>
           <span class="flex items-center gap-1">
-            <span class="w-2.5 h-2.5 rounded-sm bg-[#7E9680]"></span> 42독+ 달성
+            <span class="w-2.5 h-2.5 rounded-sm bg-[#7E9680]"></span> 21독+ 달성
           </span>
         </div>
         <div id="monthlySummaryText" class="font-semibold text-[#4E6650]">
@@ -403,7 +403,7 @@
     /**
      * 신묘장구대다라니 수행 체크리스트 웹앱
      * - 하루 전환 기준: 매일 새벽 02:00 (00:00 ~ 01:59까지는 전날 수행일로 계산)
-     * - 기본 목표 42독 -> 달성 시 50독 확장 -> 달성 시 100독 확장
+     * - 기본 목표 21독 -> 달성 시 42독 확장 -> 달성 시 50독 확장 -> 달성 시 100독 확장
      * - 과거 날짜 선택 및 소급 체크 지원
      * - localStorage 영구 저장
      */
@@ -411,7 +411,7 @@
     const STORAGE_KEY = 'shinmyo_dharani_records_v1';
     const FONT_SIZE_KEY = 'shinmyo_dharani_fontsize_v1';
 
-    let records = {}; // { "YYYY-MM-DD": { checked: [1, 2, ...], maxGoal: 42 | 50 | 100 } }
+    let records = {}; // { "YYYY-MM-DD": { checked: [1, 2, ...], maxGoal: 21 | 42 | 50 | 100, userExpanded: boolean } }
     let selectedDateStr = ''; // 현재 선택된 수행일 ("YYYY-MM-DD")
     let calendarViewYear = 2026;
     let calendarViewMonth = 11; // 0-indexed
@@ -476,25 +476,34 @@
 
     function getDayData(ymdStr) {
       if (!records[ymdStr]) {
-        return { checked: [], maxGoal: 42 };
+        return { checked: [], maxGoal: 21, userExpanded: false };
       }
       const checked = Array.isArray(records[ymdStr].checked) ? records[ymdStr].checked : [];
-      let maxGoal = records[ymdStr].maxGoal || 42;
+      const userExpanded = Boolean(records[ymdStr].userExpanded);
       const maxChecked = checked.length > 0 ? Math.max(...checked) : 0;
+
+      // 기존 버전에서 기본값이 42로 자동 저장되었던 데이터 호환 처리
+      let maxGoal = records[ymdStr].maxGoal || 21;
+      if (maxGoal === 42 && !userExpanded && maxChecked <= 21) {
+        maxGoal = 21;
+      }
+
       if (maxChecked > 50 && maxGoal < 100) maxGoal = 100;
       else if (maxChecked > 42 && maxGoal < 50) maxGoal = 50;
+      else if (maxChecked > 21 && maxGoal < 42) maxGoal = 42;
 
-      return { checked, maxGoal };
+      return { checked, maxGoal, userExpanded };
     }
 
-    function updateDayData(ymdStr, checkedArr, maxGoal) {
+    function updateDayData(ymdStr, checkedArr, maxGoal, userExpanded = false) {
       const uniqueSorted = Array.from(new Set(checkedArr)).sort((a, b) => a - b);
-      if (uniqueSorted.length === 0 && maxGoal === 42) {
+      if (uniqueSorted.length === 0 && maxGoal === 21 && !userExpanded) {
         delete records[ymdStr];
       } else {
         records[ymdStr] = {
           checked: uniqueSorted,
-          maxGoal: maxGoal
+          maxGoal: maxGoal,
+          userExpanded: userExpanded
         };
       }
       saveRecords();
@@ -618,7 +627,7 @@
 
     function expandGoalTo(nextGoal) {
       const data = getDayData(selectedDateStr);
-      updateDayData(selectedDateStr, data.checked, nextGoal);
+      updateDayData(selectedDateStr, data.checked, nextGoal, true);
       renderApp();
       showToast(`${nextGoal}독까지 체크리스트가 확장되었습니다.`);
     }
@@ -629,7 +638,7 @@
       bottomArea.innerHTML = '';
       topExpandArea.innerHTML = '';
 
-      if (count >= 42) {
+      if (count >= 21) {
         const celebDiv = document.createElement('div');
         celebDiv.className = 'flex items-center justify-center gap-1.5 text-sm sm:text-base font-bold text-[#262926] animate-fade-up';
         celebDiv.innerHTML = `<span>🪷</span><span>${count}독 수행 완료</span>`;
@@ -645,7 +654,10 @@
         return btn;
       };
 
-      if (goal === 42 && count >= 42) {
+      if (goal === 21 && count >= 21) {
+        topExpandArea.appendChild(createExpandBtn(42, 'w-full'));
+        bottomArea.appendChild(createExpandBtn(42, 'mt-2.5'));
+      } else if (goal === 42 && count >= 42) {
         topExpandArea.appendChild(createExpandBtn(50, 'w-full'));
         bottomArea.appendChild(createExpandBtn(50, 'mt-2.5'));
       } else if (goal === 50 && count >= 50) {
@@ -669,7 +681,9 @@
         set.delete(num);
       } else {
         set.add(num);
-        if (set.size === 42 && data.maxGoal === 42) {
+        if (set.size === 21 && data.maxGoal === 21) {
+          showToast('21독 수행을 완료하셨습니다! 🪷');
+        } else if (set.size === 42 && data.maxGoal === 42) {
           showToast('42독 수행을 완료하셨습니다! 🪷');
         } else if (set.size === 50 && data.maxGoal === 50) {
           showToast('50독 수행을 완료하셨습니다! 🪷');
@@ -678,7 +692,7 @@
         }
       }
 
-      updateDayData(selectedDateStr, Array.from(set), data.maxGoal);
+      updateDayData(selectedDateStr, Array.from(set), data.maxGoal, data.userExpanded);
       renderApp();
 
       // 원터치 완료 체크 시 다음 독송을 위해 독송문 스크롤 맨 위로 복귀
@@ -760,7 +774,7 @@
         let bgClass = 'bg-white hover:bg-[#F3F5F2] text-[#333733] border-[#ECEAE3]';
         let countBadgeClass = 'text-[#8C918C]';
 
-        if (count >= 42) {
+        if (count >= 21) {
           bgClass = 'bg-[#7E9680] hover:bg-[#6D856F] text-white border-[#6E8670]';
           countBadgeClass = 'text-[#EDF5EE] font-semibold';
         } else if (count > 0) {
@@ -899,4 +913,4 @@
     });
   </script>
 </body>
-</html>
+</html>ㅍ
