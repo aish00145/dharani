@@ -31,7 +31,6 @@
       font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
     }
 
-    /* 커스텀 스크롤바 (독송문 영역) */
     .chant-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -47,7 +46,6 @@
       background: #9DB09E;
     }
 
-    /* 버튼 터치 및 전환 애니메이션 */
     .bead-btn {
       transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
       user-select: none;
@@ -73,13 +71,11 @@
 </head>
 <body class="min-h-screen flex flex-col items-center py-4 sm:py-5 px-3 sm:px-5">
 
-  <!-- 메인 컨테이너 -->
   <main class="w-full max-w-md sm:max-w-lg flex flex-col gap-3.5 sm:gap-4 pb-12">
 
-    <!-- 상단 헤더: 연꽃 타이틀 · 수행 달력 버튼 · 컴팩트 진행 배지 -->
+    <!-- 상단 헤더 -->
     <header class="flex items-center justify-between gap-2 px-0.5">
       <div class="flex items-center gap-2">
-        <!-- 연꽃 일러스트 SVG -->
         <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <ellipse cx="32" cy="48" rx="20" ry="5" fill="#7D9B76" opacity="0.85"/>
           <path d="M32 45C20 45 11 38 12 28C18 30 24 35 32 45Z" fill="#E8A5B0"/>
@@ -97,13 +93,11 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <!-- 상단 컴팩트 진행률 배지 -->
         <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#E8EFE8] border border-[#CEDBCE] text-xs font-semibold text-[#3F5740]">
           <span>🪷</span>
           <span id="topCompactProgress">0 / 21독</span>
         </div>
 
-        <!-- 수행 달력·기록 버튼 -->
         <button id="openHistoryBtn" type="button"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6E4DD] shadow-xs text-xs font-medium text-[#4A4F4A] hover:bg-[#F3F5F2] active:scale-95 transition">
           <svg class="w-3.5 h-3.5 text-[#6C856E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -117,7 +111,7 @@
       </div>
     </header>
 
-    <!-- 날짜 선택 네비게이션 카드 (과거 날짜 소급 기록 지원) -->
+    <!-- 날짜 선택 네비게이션 카드 -->
     <section class="bg-white rounded-2xl border border-[#EAE8E1] shadow-[0_2px_10px_rgba(0,0,0,0.02)] px-2.5 py-2 flex items-center justify-between gap-1.5">
       <button id="prevDateBtn" type="button" aria-label="이전 날짜"
         class="w-9 h-9 rounded-xl flex items-center justify-center text-[#555A55] hover:bg-[#F3F5F2] active:scale-95 transition">
@@ -163,7 +157,6 @@
     <!-- [1순위 상단 영역] 신묘장구대다라니 전문 독송문 카드 -->
     <section class="flex flex-col">
       <div class="w-full bg-white rounded-3xl border border-[#E8E6DF] shadow-[0_3px_14px_rgba(0,0,0,0.025)] overflow-hidden">
-        <!-- 독송문 카드 헤더 (안내 문구 + '↑ 처음' + 글자 크기 조절) -->
         <div class="px-4 sm:px-5 py-2.5 border-b border-[#F2F0EA] flex items-center justify-between gap-2 bg-[#FCFBF9]">
           <span class="text-xs font-semibold text-[#535A53]">
             독송문 전문
@@ -188,10 +181,8 @@
           </div>
         </div>
 
-        <!-- 스크롤 가능한 표준 한국 불교 독송본 전문 전체 -->
         <div class="relative">
           <div id="chantScrollContainer" class="chant-scroll h-[330px] sm:h-[380px] max-h-[46vh] overflow-y-auto px-5 sm:px-7 py-5 text-[#2E312E] chant-font text-base sm:text-[17px] leading-[2.0] space-y-4">
-            
             <div class="space-y-1.5">
               <p>나모라 다나다라 야야</p>
               <p>나막알약 바로기제 새바라야 모지사다바야</p>
@@ -250,10 +241,8 @@
               <p>나막알야 바로기제 새바라야 사바하</p>
               <p class="pt-2.5 text-xs sm:text-sm text-[#7A827A] font-sans">(3번 반복 시) 나모라 다나다라 야야 나막알야 바로기제 새바라야 사바하 (×3)</p>
             </div>
-
           </div>
 
-          <!-- 하단 스크롤 안내 플로팅 버튼 -->
           <button id="scrollChantDownBtn" type="button" aria-label="아래로 스크롤"
             class="absolute bottom-2.5 right-3 w-8 h-8 rounded-full bg-white/95 border border-[#E2E0D8] shadow-sm flex items-center justify-center text-[#555A55] hover:bg-[#F3F5F2] transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -281,13 +270,11 @@
         </button>
       </div>
 
-      <!-- 42독/50독 달성 시 주문 바로 아래에서도 '+ 더 외우기' 확장 버튼 표시 -->
       <div id="topExpandActionArea" class="w-full"></div>
     </section>
 
     <!-- [3순위 하단 영역] 진행률 및 7열 체크리스트 카드 -->
     <section class="bg-white rounded-3xl border border-[#E8E6DF] shadow-[0_2px_10px_rgba(0,0,0,0.02)] p-4 sm:p-5 flex flex-col items-center">
-      <!-- 현황 헤더 & 카운터 -->
       <div class="w-full flex items-end justify-between mb-2.5">
         <div>
           <p id="goalSubtitleText" class="text-xs font-medium text-[#767B76]">
@@ -308,20 +295,13 @@
         </div>
       </div>
 
-      <!-- 프로그레스 바 -->
       <div class="w-full h-2.5 bg-[#ECEAE4] rounded-full overflow-hidden mb-4">
         <div id="progressBarFill" class="h-full bg-[#7E9680] rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
       </div>
 
-      <!-- 7열 회독 버튼 그리드 -->
-      <div id="beadGrid" class="w-full grid grid-cols-7 gap-1.5 sm:gap-2">
-        <!-- JS에서 1독 ~ N독 버튼 동적 생성 -->
-      </div>
+      <div id="beadGrid" class="w-full grid grid-cols-7 gap-1.5 sm:gap-2"></div>
 
-      <!-- 목표 달성 축하 및 확장 버튼 영역 (그리드 하단) -->
-      <div id="milestoneArea" class="w-full mt-4 flex flex-col items-center text-center">
-        <!-- 동적으로 축하 문구 및 '+ 더 외우기' 버튼 삽입 -->
-      </div>
+      <div id="milestoneArea" class="w-full mt-4 flex flex-col items-center text-center"></div>
     </section>
 
   </main>
@@ -329,7 +309,6 @@
   <!-- 수행 달력 및 날짜별 기록 모달 -->
   <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-[2px] p-4">
     <div class="bg-[#FAF9F6] w-full max-w-md rounded-3xl border border-[#E5E3DC] shadow-xl overflow-hidden animate-fade-up">
-      <!-- 모달 헤더 -->
       <div class="bg-white px-5 py-4 border-b border-[#ECEAE3] flex items-center justify-between">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-[#262926]">수행 달력 및 기록</h3>
@@ -343,7 +322,6 @@
         </button>
       </div>
 
-      <!-- 월 이동 컨트롤 -->
       <div class="px-5 pt-4 pb-2 flex items-center justify-between">
         <button id="calPrevMonthBtn" type="button" class="p-2 rounded-xl hover:bg-white text-[#555A55] transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -358,7 +336,6 @@
         </button>
       </div>
 
-      <!-- 요일 헤더 -->
       <div class="px-4 grid grid-cols-7 text-center text-[11px] font-semibold text-[#858A85] pb-1.5">
         <div class="text-[#B86B6B]">일</div>
         <div>월</div>
@@ -369,12 +346,8 @@
         <div class="text-[#6B84A8]">토</div>
       </div>
 
-      <!-- 달력 날짜 그리드 -->
-      <div id="calendarGrid" class="px-4 pb-4 grid grid-cols-7 gap-1.5">
-        <!-- JS에서 달력 셀 생성 -->
-      </div>
+      <div id="calendarGrid" class="px-4 pb-4 grid grid-cols-7 gap-1.5"></div>
 
-      <!-- 범례 및 월간 합계 -->
       <div class="bg-white px-5 py-3.5 border-t border-[#ECEAE3] flex items-center justify-between text-xs text-[#686D68]">
         <div class="flex items-center gap-3">
           <span class="flex items-center gap-1">
@@ -400,27 +373,18 @@
   </div>
 
   <script>
-    /**
-     * 신묘장구대다라니 수행 체크리스트 웹앱
-     * - 하루 전환 기준: 매일 새벽 02:00 (00:00 ~ 01:59까지는 전날 수행일로 계산)
-     * - 기본 목표 21독 -> 달성 시 42독 확장 -> 달성 시 50독 확장 -> 달성 시 100독 확장
-     * - 과거 날짜 선택 및 소급 체크 지원
-     * - localStorage 영구 저장
-     */
-
     const STORAGE_KEY = 'shinmyo_dharani_records_v1';
     const FONT_SIZE_KEY = 'shinmyo_dharani_fontsize_v1';
+    const GOAL_STAGES = [21, 42, 50, 100, 150, 200, 250, 300];
 
-    let records = {}; // { "YYYY-MM-DD": { checked: [1, 2, ...], maxGoal: 21 | 42 | 50 | 100, userExpanded: boolean } }
-    let selectedDateStr = ''; // 현재 선택된 수행일 ("YYYY-MM-DD")
+    let records = {};
+    let selectedDateStr = '';
     let calendarViewYear = 2026;
-    let calendarViewMonth = 11; // 0-indexed
+    let calendarViewMonth = 11;
     let toastTimer = null;
 
-    // 1. 새벽 02:00 기준 '오늘 수행일' 계산 함수
     function getPracticeTodayStr() {
       const now = new Date();
-      // 현재 시각에서 2시간(2 * 60 * 60 * 1000 ms)을 뺀 날짜를 기준으로 삼음
       const adjusted = new Date(now.getTime() - 2 * 60 * 60 * 1000);
       return formatDateToYMD(adjusted);
     }
@@ -453,7 +417,6 @@
       return `${y}년 ${m}월 ${d}일 (${dayName})`;
     }
 
-    // 2. 로컬 스토리지 입출력
     function loadRecords() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -474,6 +437,19 @@
       }
     }
 
+    function normalizeGoalStage(targetNum) {
+      for (const stage of GOAL_STAGES) {
+        if (targetNum <= stage) return stage;
+      }
+      return GOAL_STAGES[GOAL_STAGES.length - 1];
+    }
+
+    function getNextGoalStage(currentGoal) {
+      const idx = GOAL_STAGES.indexOf(currentGoal);
+      if (idx === -1 || idx === GOAL_STAGES.length - 1) return null;
+      return GOAL_STAGES[idx + 1];
+    }
+
     function getDayData(ymdStr) {
       if (!records[ymdStr]) {
         return { checked: [], maxGoal: 21, userExpanded: false };
@@ -482,34 +458,31 @@
       const userExpanded = Boolean(records[ymdStr].userExpanded);
       const maxChecked = checked.length > 0 ? Math.max(...checked) : 0;
 
-      // 기존 버전에서 기본값이 42로 자동 저장되었던 데이터 호환 처리
       let maxGoal = records[ymdStr].maxGoal || 21;
       if (maxGoal === 42 && !userExpanded && maxChecked <= 21) {
         maxGoal = 21;
       }
 
-      if (maxChecked > 50 && maxGoal < 100) maxGoal = 100;
-      else if (maxChecked > 42 && maxGoal < 50) maxGoal = 50;
-      else if (maxChecked > 21 && maxGoal < 42) maxGoal = 42;
+      maxGoal = normalizeGoalStage(Math.max(maxGoal, maxChecked));
 
       return { checked, maxGoal, userExpanded };
     }
 
     function updateDayData(ymdStr, checkedArr, maxGoal, userExpanded = false) {
       const uniqueSorted = Array.from(new Set(checkedArr)).sort((a, b) => a - b);
-      if (uniqueSorted.length === 0 && maxGoal === 21 && !userExpanded) {
+      const normalizedGoal = normalizeGoalStage(maxGoal);
+      if (uniqueSorted.length === 0 && normalizedGoal === 21 && !userExpanded) {
         delete records[ymdStr];
       } else {
         records[ymdStr] = {
           checked: uniqueSorted,
-          maxGoal: maxGoal,
+          maxGoal: normalizedGoal,
           userExpanded: userExpanded
         };
       }
       saveRecords();
     }
 
-    // 3. 토스트 메시지 표시
     function showToast(msg) {
       const toastEl = document.getElementById('toastMessage');
       const toastText = document.getElementById('toastText');
@@ -524,7 +497,6 @@
       }, 2000);
     }
 
-    // 4. 메인 화면 렌더링
     function renderApp() {
       const todayStr = getPracticeTodayStr();
       const dayData = getDayData(selectedDateStr);
@@ -532,10 +504,7 @@
       const count = checkedSet.size;
       const goal = dayData.maxGoal;
 
-      // 상단 컴팩트 진행 배지 업데이트
       document.getElementById('topCompactProgress').textContent = `${count} / ${goal}독`;
-
-      // 날짜 헤더 업데이트
       document.getElementById('displayDateText').textContent = formatKoreanDateLabel(selectedDateStr);
       document.getElementById('datePickerInput').value = selectedDateStr;
 
@@ -562,7 +531,6 @@
         todayBtn.classList.remove('hidden');
       }
 
-      // 하단 카운터 & 진행률 바 업데이트
       document.getElementById('goalSubtitleText').textContent = `${goal}독 수행 체크리스트`;
       document.getElementById('currentCountDisplay').textContent = count;
       document.getElementById('targetCountDisplay').textContent = `/ ${goal}독`;
@@ -572,7 +540,6 @@
       document.getElementById('progressBarFill').style.width = `${pct}%`;
       document.getElementById('progressSummaryText').textContent = `진행률 ${pct}% · 남은 수행 ${remaining}독`;
 
-      // 7열 회독 그리드 생성
       const gridEl = document.getElementById('beadGrid');
       gridEl.innerHTML = '';
 
@@ -594,7 +561,6 @@
         gridEl.appendChild(btn);
       }
 
-      // 원터치 완료 체크 버튼 상태 업데이트
       const checkNextBtn = document.getElementById('checkNextBtn');
       const checkNextLabel = document.getElementById('checkNextBtnLabel');
       const uncheckLastBtn = document.getElementById('uncheckLastBtn');
@@ -621,7 +587,6 @@
 
       uncheckLastBtn.disabled = count === 0;
 
-      // 목표 달성 축하 및 '+ 더 외우기' 확장 영역 렌더링
       renderMilestoneArea(count, goal);
     }
 
@@ -645,33 +610,27 @@
         bottomArea.appendChild(celebDiv);
       }
 
-      const createExpandBtn = (targetNum, extraClass = '') => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `px-5 py-2.5 rounded-2xl bg-[#EDF3ED] hover:bg-[#DCE7DC] border border-[#B9CBB9] text-[#3F5740] font-semibold text-xs sm:text-sm shadow-xs transition active:scale-95 animate-fade-up ${extraClass}`;
-        btn.textContent = `+ 더 외우기 (${targetNum}독까지 확장)`;
-        btn.addEventListener('click', () => expandGoalTo(targetNum));
-        return btn;
-      };
+      const nextStage = getNextGoalStage(goal);
+      if (count >= goal && nextStage !== null) {
+        const createExpandBtn = (targetNum, extraClass = '') => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-5 py-2.5 rounded-2xl bg-[#EDF3ED] hover:bg-[#DCE7DC] border border-[#B9CBB9] text-[#3F5740] font-semibold text-xs sm:text-sm shadow-xs transition active:scale-95 animate-fade-up ${extraClass}`;
+          btn.textContent = `+ 더 외우기 (${targetNum}독까지 확장)`;
+          btn.addEventListener('click', () => expandGoalTo(targetNum));
+          return btn;
+        };
 
-      if (goal === 21 && count >= 21) {
-        topExpandArea.appendChild(createExpandBtn(42, 'w-full'));
-        bottomArea.appendChild(createExpandBtn(42, 'mt-2.5'));
-      } else if (goal === 42 && count >= 42) {
-        topExpandArea.appendChild(createExpandBtn(50, 'w-full'));
-        bottomArea.appendChild(createExpandBtn(50, 'mt-2.5'));
-      } else if (goal === 50 && count >= 50) {
-        topExpandArea.appendChild(createExpandBtn(100, 'w-full'));
-        bottomArea.appendChild(createExpandBtn(100, 'mt-2.5'));
-      } else if (goal === 100 && count >= 100) {
-        const done100Text = document.createElement('p');
-        done100Text.className = 'mt-1.5 text-xs sm:text-sm text-[#5C735E] font-medium animate-fade-up';
-        done100Text.textContent = '오늘의 100독 대원력을 원만히 성취하셨습니다 🙏';
-        bottomArea.appendChild(done100Text);
+        topExpandArea.appendChild(createExpandBtn(nextStage, 'w-full'));
+        bottomArea.appendChild(createExpandBtn(nextStage, 'mt-2.5'));
+      } else if (goal === 300 && count >= 300) {
+        const done300Text = document.createElement('p');
+        done300Text.className = 'mt-1.5 text-xs sm:text-sm text-[#5C735E] font-medium animate-fade-up';
+        done300Text.textContent = '오늘의 300독 대원력을 원만히 성취하셨습니다 🙏';
+        bottomArea.appendChild(done300Text);
       }
     }
 
-    // 5. 회독 토글 / 순차 체크 / 취소 로직
     function toggleBead(num, resetChantScroll = false) {
       const data = getDayData(selectedDateStr);
       const set = new Set(data.checked);
@@ -681,21 +640,16 @@
         set.delete(num);
       } else {
         set.add(num);
-        if (set.size === 21 && data.maxGoal === 21) {
-          showToast('21독 수행을 완료하셨습니다! 🪷');
-        } else if (set.size === 42 && data.maxGoal === 42) {
-          showToast('42독 수행을 완료하셨습니다! 🪷');
-        } else if (set.size === 50 && data.maxGoal === 50) {
-          showToast('50독 수행을 완료하셨습니다! 🪷');
-        } else if (set.size === 100) {
-          showToast('100독 수행을 원만히 성취하셨습니다! 🙏');
+        if (set.size === 300) {
+          showToast('300독 수행을 원만히 성취하셨습니다! 🙏');
+        } else if (GOAL_STAGES.includes(set.size) && data.maxGoal === set.size) {
+          showToast(`${set.size}독 수행을 완료하셨습니다! 🪷`);
         }
       }
 
       updateDayData(selectedDateStr, Array.from(set), data.maxGoal, data.userExpanded);
       renderApp();
 
-      // 원터치 완료 체크 시 다음 독송을 위해 독송문 스크롤 맨 위로 복귀
       if (wasAdded && resetChantScroll) {
         const chantBox = document.getElementById('chantScrollContainer');
         if (chantBox && chantBox.scrollTop > 0) {
@@ -723,7 +677,6 @@
       toggleBead(lastNum, false);
     }
 
-    // 6. 수행 달력 모달 렌더링
     function openHistoryModal() {
       const dt = parseYMD(selectedDateStr);
       calendarViewYear = dt.getFullYear();
@@ -786,15 +739,25 @@
 
         cell.className = `h-12 rounded-xl border ${bgClass} ${ringClass} flex flex-col items-center justify-center transition active:scale-95 relative`;
 
-        cell.innerHTML = `
-          <span class="text-xs font-semibold leading-none ${isToday && count < 42 ? 'underline decoration-[#7E9680] decoration-2 underline-offset-2' : ''}">${d}</span>
-          <span class="text-[10px] mt-1 leading-none ${countBadgeClass}">${count > 0 ? count + '독' : '-'}</span>
-        `;
+        const dayNumSpan = document.createElement('span');
+        dayNumSpan.className = 'text-xs font-medium leading-none';
+        dayNumSpan.textContent = d;
+
+        if (isToday && count < 21) {
+          dayNumSpan.classList.add('underline', 'decoration-2', 'underline-offset-2');
+        }
+
+        const countSpan = document.createElement('span');
+        countSpan.className = `text-[10px] leading-tight mt-0.5 ${countBadgeClass}`;
+        countSpan.textContent = count > 0 ? `${count}독` : '-';
+
+        cell.appendChild(dayNumSpan);
+        cell.appendChild(countSpan);
 
         cell.addEventListener('click', () => {
           selectedDateStr = ymd;
-          renderApp();
           closeHistoryModal();
+          renderApp();
           showToast(`${formatKoreanDateLabel(ymd)} 기록을 열었습니다.`);
         });
 
@@ -804,11 +767,8 @@
       document.getElementById('monthlySummaryText').textContent = `이달 누적 ${monthlyTotalCount}독`;
     }
 
-    // 7. 독송문 글자 크기 조절
-    function applyChantFontSize(sizeKey) {
+    function applyFontSize(sizeKey) {
       const container = document.getElementById('chantScrollContainer');
-      const buttons = document.querySelectorAll('.font-size-btn');
-
       container.classList.remove('text-sm', 'text-base', 'sm:text-[17px]', 'text-lg', 'sm:text-xl');
 
       if (sizeKey === 'sm') {
@@ -819,12 +779,11 @@
         container.classList.add('text-base', 'sm:text-[17px]');
       }
 
-      buttons.forEach(btn => {
-        if (btn.dataset.font === sizeKey) {
-          btn.className = 'font-size-btn px-2 py-1 text-[11px] rounded-lg bg-white text-[#262926] font-semibold shadow-xs transition';
-        } else {
-          btn.className = 'font-size-btn px-2 py-1 text-[11px] rounded-lg text-[#666B66] hover:text-[#262926] transition';
-        }
+      document.querySelectorAll('.font-size-btn').forEach(btn => {
+        const isActive = btn.dataset.font === sizeKey;
+        btn.className = isActive
+          ? 'font-size-btn px-2 py-1 text-[11px] rounded-lg bg-white text-[#262926] font-semibold shadow-xs transition'
+          : 'font-size-btn px-2 py-1 text-[11px] rounded-lg text-[#666B66] hover:text-[#262926] transition';
       });
 
       try {
@@ -832,17 +791,7 @@
       } catch (e) {}
     }
 
-    // 8. 이벤트 리스너 등록 및 초기화
-    document.addEventListener('DOMContentLoaded', () => {
-      loadRecords();
-      selectedDateStr = getPracticeTodayStr();
-
-      const savedFont = localStorage.getItem(FONT_SIZE_KEY) || 'md';
-      applyChantFontSize(savedFont);
-
-      renderApp();
-
-      // 이전 날짜 / 다음 날짜 / 날짜 피커 / 오늘 버튼
+    function initEvents() {
       document.getElementById('prevDateBtn').addEventListener('click', () => {
         selectedDateStr = addDaysToYMD(selectedDateStr, -1);
         renderApp();
@@ -853,6 +802,12 @@
         renderApp();
       });
 
+      document.getElementById('todayBtn').addEventListener('click', () => {
+        selectedDateStr = getPracticeTodayStr();
+        renderApp();
+        showToast('오늘 수행일로 돌아왔습니다.');
+      });
+
       document.getElementById('datePickerInput').addEventListener('change', (e) => {
         if (e.target.value) {
           selectedDateStr = e.target.value;
@@ -860,17 +815,22 @@
         }
       });
 
-      document.getElementById('todayBtn').addEventListener('click', () => {
-        selectedDateStr = getPracticeTodayStr();
-        renderApp();
-        showToast('오늘 수행일(새벽 02시 기준)로 이동했습니다.');
-      });
-
-      // 다음 1독 체크 & 1독 취소
       document.getElementById('checkNextBtn').addEventListener('click', checkNextBead);
       document.getElementById('uncheckLastBtn').addEventListener('click', uncheckLastBead);
 
-      // 수행 달력 모달 이벤트
+      document.getElementById('scrollChantTopBtn').addEventListener('click', () => {
+        document.getElementById('chantScrollContainer').scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('scrollChantDownBtn').addEventListener('click', () => {
+        const box = document.getElementById('chantScrollContainer');
+        box.scrollBy({ top: 180, behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.font-size-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyFontSize(btn.dataset.font));
+      });
+
       document.getElementById('openHistoryBtn').addEventListener('click', openHistoryModal);
       document.getElementById('closeHistoryBtn').addEventListener('click', closeHistoryModal);
       document.getElementById('historyModal').addEventListener('click', (e) => {
@@ -894,23 +854,21 @@
         }
         renderCalendar();
       });
+    }
 
-      // 글자 크기 조절 버튼 이벤트
-      document.querySelectorAll('.font-size-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyChantFontSize(btn.dataset.font));
-      });
+    (function boot() {
+      loadRecords();
+      selectedDateStr = getPracticeTodayStr();
+      initEvents();
 
-      // 독송문 상단/하단 스크롤 버튼
-      document.getElementById('scrollChantTopBtn').addEventListener('click', () => {
-        const container = document.getElementById('chantScrollContainer');
-        container.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      let savedFont = 'md';
+      try {
+        savedFont = localStorage.getItem(FONT_SIZE_KEY) || 'md';
+      } catch (e) {}
+      applyFontSize(savedFont);
 
-      document.getElementById('scrollChantDownBtn').addEventListener('click', () => {
-        const container = document.getElementById('chantScrollContainer');
-        container.scrollBy({ top: 180, behavior: 'smooth' });
-      });
-    });
+      renderApp();
+    })();
   </script>
 </body>
 </html>
